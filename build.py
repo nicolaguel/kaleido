@@ -26,6 +26,8 @@ from pathlib import Path
 import markdown
 import yaml
 
+import reseau
+
 RACINE = Path(__file__).parent
 CONTENUS = RACINE / "fiches"
 STATIC = RACINE / "static"
@@ -112,6 +114,7 @@ def lire_fiche(chemin: Path) -> dict:
                          if MARQUEUR.search(ligne)]
     meta["corps_brut"] = m.group(2)
     meta.setdefault("slug", chemin.stem)
+    meta["sujets"] = reseau.lire_sujets(meta, chemin.name)
     return meta
 
 
@@ -329,6 +332,21 @@ def url_theme(theme: str) -> str:
     return f"/themes/{slugifier(theme)}/"
 
 
+AUTRES_SITES: list = []  # pages des autres sites du réseau, chargées par main()
+
+
+def bloc_ailleurs(page: dict) -> str:
+    """« Ailleurs sur nicolaguel.fr » : les pages des sites frères qui partagent un sujet."""
+    liees = reseau.ailleurs(page["sujets"], AUTRES_SITES)
+    if not liees:
+        return ""
+    items = "".join(f'<li><a href="{p["url"]}">{html.escape(p["titre"])}</a>'
+                    f' <span class="type-lien">{html.escape(p["type"].lower())}, {p["nom_site"]}</span></li>'
+                    for p in liees)
+    return (f'<aside class="dans-le-cahier ailleurs" aria-labelledby="ailleurs">'
+            f'<h2 id="ailleurs">{reseau.TITRE_BLOC}</h2><ul class="cites">{items}</ul></aside>')
+
+
 def page_fiche(page: dict, index: dict, pages: list, manifeste: dict) -> str:
     corps_html = rendre_markdown(images_dans_le_texte(liens_wiki(page["corps"], index), manifeste))
     sections = decouper_sections(corps_html)
@@ -392,6 +410,7 @@ def page_fiche(page: dict, index: dict, pages: list, manifeste: dict) -> str:
 </div>
 </div>
 {cahier_html}
+{bloc_ailleurs(page)}
 </article>"""
     bloc = page.get("image") or {}
     nom_image = bloc.get("fichier")
@@ -637,6 +656,7 @@ def main() -> None:
     manifeste = json.loads(MANIFESTE_IMAGES.read_text()) if MANIFESTE_IMAGES.exists() else {}
     index = {p["slug"]: p for p in pages}
     themes = tous_les_themes(pages)
+    AUTRES_SITES[:] = reseau.charger_autres("kaleido")
 
     for page in pages:
         ecrire(page["url"], page_fiche(page, index, pages, manifeste))
@@ -650,6 +670,8 @@ def main() -> None:
     (SORTIE / "robots.txt").write_text(robots_txt(), encoding="utf-8")
     (SORTIE / "flux.xml").write_text(flux_rss(pages), encoding="utf-8")
     (SORTIE / "llms.txt").write_text(llms_txt(pages), encoding="utf-8")
+    # Le réseau ne connaît que les fiches publiées, même en aperçu avec brouillons
+    reseau.exporter("kaleido", [{**p, "type": p["libelle"]} for p in pages if p["publie_ok"]], SORTIE)
 
     ignorees = len(toutes) - len(publiees)
     print(f"{len(pages)} fiche(s) générée(s) dans {SORTIE}, {len(themes)} thème(s)"

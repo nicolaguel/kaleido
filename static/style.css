@@ -179,6 +179,8 @@ strong { font-weight: 600; }
 .dans-le-cahier { margin-top: 5rem; padding: 2rem; background: var(--carte); border: 1px solid var(--filet); }
 .dans-le-cahier h2 { margin: 0 0 .5rem; font-family: var(--ui); font-size: .8125rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--douce); }
 .dans-le-cahier ul.cites { margin: 1rem 0 0; padding-left: 1.1rem; }
+.dans-le-cahier + .ailleurs { margin-top: 1.5rem; }
+.ailleurs ul.cites { margin-top: .5rem; }
 
 /* ---------------------------------------------------------------- écrans moyens et petits */
 
