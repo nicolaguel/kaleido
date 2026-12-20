@@ -14,6 +14,7 @@ image:
   alt: "Portrait en noir et blanc d'un homme de trois quarts, cheveux coiffés en arrière, col blanc et veste de tweed, sur fond sombre."
 publie: oui
 mise_a_jour: 2026-10-31
+sujets: ["J. R. R. Tolkien (Q892)"]
 ---
 
 ## En bref

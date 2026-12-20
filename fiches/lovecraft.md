@@ -14,6 +14,7 @@ image:
   alt: "Portrait en noir et blanc d'un homme au visage allongé, cheveux courts, en costume sombre et cravate, regardant l'objectif."
 publie: oui
 mise_a_jour: 2026-10-31
+sujets: ["H. P. Lovecraft (Q169566)"]
 ---
 
 ## En bref

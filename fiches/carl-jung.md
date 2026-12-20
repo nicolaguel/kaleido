@@ -14,6 +14,7 @@ image:
   alt: "Photographie en noir et blanc d'un homme âgé à lunettes rondes et moustache blanche, en chemise claire et cravate, tenant une pipe, devant un feuillage sombre."
 publie: oui
 mise_a_jour: 2026-10-31
+sujets: ["Carl Gustav Jung (Q41532)"]
 ---
 
 ## En bref

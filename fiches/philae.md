@@ -17,6 +17,7 @@ image:
   alt: "Salle à colonnes sombres éclairée par en dessous, au sol de bois ; des portes alignées s'ouvrent l'une derrière l'autre jusqu'au fond de la perspective."
 publie: oui
 mise_a_jour: 2026-11-01
+sujets: ["Philæ (Q245062)", "Isis (Q79876)"]
 ---
 
 ## En bref

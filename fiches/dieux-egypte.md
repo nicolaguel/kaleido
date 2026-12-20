@@ -13,6 +13,7 @@ image:
   alt: "Relief peint sur fond jaune : un roi coiffé d'une haute couronne tend la main vers un dieu à tête de faucon surmontée d'un disque rouge, entourés de hiéroglyphes."
 publie: oui
 mise_a_jour: 2026-11-01
+sujets: ["Isis (Q79876)", "Osiris (Q46491)"]
 ---
 
 ## En bref
