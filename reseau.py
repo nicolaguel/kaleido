@@ -1,6 +1,6 @@
 """Réseau nicolaguel.fr : les liens entre sites par sujets communs.
 
-Fichier identique dans chaque dépôt du réseau (Aiôn, Kaléido, Silva…).
+Fichier identique dans chaque dépôt du réseau (Acta, Aiôn, Kaléido, Silva…).
 Le modifier ici, puis le recopier tel quel dans les autres dépôts.
 
 Principe
@@ -24,6 +24,7 @@ import urllib.request
 from pathlib import Path
 
 SITES = {
+    "acta": ("Acta", "https://acta.nicolaguel.fr"),
     "aion": ("Aiôn", "https://aion.nicolaguel.fr"),
     "kaleido": ("Kaléido", "https://kaleido.nicolaguel.fr"),
     "silva": ("Silva", "https://silva.nicolaguel.fr"),
