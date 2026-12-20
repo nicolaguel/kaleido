@@ -59,6 +59,10 @@
   --filet: #ddd4c1;
 }
 
+/* Une partie de page peut prendre l'autre fond : <section data-fond="ivoire">.
+   Le site règle lui-même l'étendue de la bande (par exemple pleine largeur). */
+[data-fond]:not(html) { background-color: var(--fond); color: var(--encre); }
+
 /* ---------------------------------------------------------------- base */
 
 *, *::before, *::after { box-sizing: border-box; }
