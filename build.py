@@ -265,6 +265,7 @@ def gabarit(titre: str, description: str, contenu: str, courant: str = "",
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4efe6">
 <title>{html.escape(titre)}</title>
 <meta name="description" content="{html.escape(description)}">
 <link rel="canonical" href="{canonique}">
@@ -277,6 +278,7 @@ def gabarit(titre: str, description: str, contenu: str, courant: str = "",
 {meta_image}<link rel="alternate" type="application/rss+xml" title="{NOM_SITE}" href="/flux.xml">
 {robots}{jsonld}<link rel="preload" href="/polices/literata-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/polices/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 {js}</head>
 <body>

@@ -58,6 +58,7 @@ body {
 a { color: var(--nature, var(--oeuvre)); text-decoration-thickness: 1px; text-underline-offset: .18em; }
 a:hover { color: var(--encre); text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--encre); outline-offset: 3px; }
+::selection { background: var(--personne-pale); color: var(--encre); }
 h1, h2, h3 { font-family: var(--titre); font-weight: 700; line-height: 1.05; letter-spacing: -.03em; font-variant-numeric: lining-nums; }
 p { margin: 0 0 1.1em; }
 strong { font-weight: 600; }
@@ -108,6 +109,8 @@ strong { font-weight: 600; }
 .recherche { display: flex; align-items: center; gap: .75rem; flex: 1 1 20rem; border-bottom: 1px solid var(--encre); min-height: 2.75rem; }
 .recherche input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 1rem; color: var(--encre); padding: .5rem 0; }
 .recherche input:focus { outline: none; }
+.recherche input { caret-color: var(--oeuvre); }
+.recherche:has(input:focus-visible) { outline: 2px solid var(--encre); outline-offset: 4px; }
 .recherche:focus-within { border-bottom-width: 2px; }
 .filtres { display: flex; flex-wrap: wrap; gap: .5rem; }
 .filtres button {
