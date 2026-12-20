@@ -140,8 +140,9 @@ def preparer(meta: dict) -> dict:
     meta["classe"] = "nature-" + slugifier(str(meta.get("nature", "")).replace("œ", "oe"))
     meta["themes"] = [str(t) for t in (meta.get("themes") or [])]
     meta["url"] = f"/{PREFIXE}/{meta['slug']}/"
-    meta["mots"] = len(re.findall(r"\w+", meta["corps"]))
-    meta["minutes"] = max(1, round(meta["mots"] / 230))
+    # Temps de lecture : calcul commun au réseau, affiché seulement pour les pages longues
+    meta["mots"] = reseau.compter_mots(meta["corps"])
+    meta["lecture"] = reseau.mention_lecture(meta["mots"])
     meta["cites"] = set(c.split("|")[0].strip()
                         for c in re.findall(r"\[\[([^\]]+)\]\]", meta["corps"]))
     return meta
@@ -379,8 +380,7 @@ def page_fiche(page: dict, index: dict, pages: list, manifeste: dict) -> str:
     format_ = f" · {page['format']}" if page.get("format") else ""
     brouillon = ('<p class="brouillon">Brouillon : non publié.</p>'
                  if not page["publie_ok"] else "")
-    duree = ("moins de 2 minutes" if page["minutes"] < 2
-             else f"environ {page['minutes']} minutes")
+    duree = page["lecture"][:1].upper() + page["lecture"][1:] + ". " if page["lecture"] else ""
     if page.get("nature") == "panorama":
         # Un panorama n'a que deux sections ## : son sommaire, ce sont ses entrées ###
         sommaire = [f'<li><a href="#{i}">{t}</a></li>'
@@ -393,7 +393,7 @@ def page_fiche(page: dict, index: dict, pages: list, manifeste: dict) -> str:
     <p class="fiche-nature">{page["libelle"]}{format_}</p>
     <h1>{html.escape(page["titre"])}</h1>
     <p class="chapo">{html.escape(page.get("chapo", ""))}</p>
-    <p class="infos">{duree} de lecture. Mis à jour le {maj}.</p>
+    <p class="infos">{duree}Mis à jour le {maj}.</p>
     {brouillon}
     {rencontre_html(page)}
 </div>

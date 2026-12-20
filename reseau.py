@@ -15,6 +15,10 @@ Principe
 
 Aperçu local sans réseau : RESEAU_LOCAL=/dossier/des/depots python3 build.py
 (lit <dossier>/<site>/public/reseau.json au lieu de l'adresse en ligne).
+
+Temps de lecture (commun depuis le 20 décembre 2026) : mention_lecture(texte) donne
+« environ 20 min de lecture » pour les pages longues, rien pour les autres. Même calcul,
+même seuil et même formulation sur tous les sites.
 """
 
 import html
@@ -112,3 +116,34 @@ def bloc_html(liees: list) -> str:
         for x in liees)
     return (f'<section class="ailleurs" aria-labelledby="ailleurs"><h2 id="ailleurs">{TITRE_BLOC}</h2>'
             f'<ul class="liens">{items}</ul></section>')
+
+
+# ---------------------------------------------------------------- temps de lecture
+
+MOTS_PAR_MINUTE = 220   # lecture attentive, en français
+SEUIL_LECTURE = 6       # en dessous, la durée n'apprend rien : on ne l'affiche pas
+
+
+def compter_mots(texte: str) -> int:
+    """Les mots du texte principal, en Markdown ou en HTML : sans balises, commentaires,
+    adresses de liens, ni textes repliés (<details>)."""
+    texte = re.sub(r"<!--.*?-->|<details\b.*?</details>|<script\b.*?</script>|<style\b.*?</style>",
+                   " ", texte, flags=re.S)
+    texte = re.sub(r"\]\([^)]*\)", "]", texte)           # [texte](adresse)
+    texte = re.sub(r"<[^>]+>", " ", texte)
+    return len(re.findall(r"\w+", html.unescape(texte)))
+
+
+def minutes_lecture(mots: int) -> int:
+    """Durée arrondie : à la minute jusqu'à 10, puis aux 5 minutes (« 20 » plutôt que « 19 »)."""
+    m = mots / MOTS_PAR_MINUTE
+    return max(1, round(m)) if m < 10 else 5 * round(m / 5)
+
+
+def mention_lecture(texte_ou_mots) -> str:
+    """« environ 20 min de lecture » si la page est longue, sinon une chaîne vide.
+    Accepte le texte (Markdown ou HTML) ou un nombre de mots déjà compté."""
+    mots = texte_ou_mots if isinstance(texte_ou_mots, int) else compter_mots(texte_ou_mots)
+    if mots / MOTS_PAR_MINUTE < SEUIL_LECTURE:
+        return ""
+    return f"environ {minutes_lecture(mots)}\u00a0min de lecture"
