@@ -14,6 +14,7 @@ image:
   alt: "Détail peint du bassin avec des touches de couleur et des feuilles flottantes."
 publie: oui
 mise_a_jour: 2026-11-08
+sujets: ["Les Nymphéas (Q1189907)", "Claude Monet (Q296)"]
 ---
 
 ## En bref

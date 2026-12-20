@@ -17,6 +17,7 @@ image:
   alt: "Gros plan sur la façade de grès : deux statues colossales assises, mains posées sur les genoux, avec de petites figures debout entre leurs jambes, sous un ciel bleu."
 publie: oui
 mise_a_jour: 2026-11-01
+sujets: ["Temples d'Abou Simbel (Q134140)", "Ramsès II (Q1523)"]
 ---
 
 ## En bref

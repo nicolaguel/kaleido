@@ -13,6 +13,7 @@ image:
   alt: "Le rocher du Mont-Saint-Michel, boisé sur un flanc, porte l'abbaye et sa flèche sous un ciel nuageux ; l'eau de la baie l'entoure au premier plan."
 publie: oui
 mise_a_jour: 2026-10-31
+sujets: ["Mont-Saint-Michel (Q20883)"]
 ---
 
 ## En bref
