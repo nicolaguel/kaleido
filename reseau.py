@@ -1,6 +1,6 @@
 """Réseau nicolaguel.fr : les liens entre sites par sujets communs.
 
-Fichier identique dans chaque dépôt du réseau (Acta, Aiôn, Kaléido, Silva…).
+Fichier identique dans chaque dépôt du réseau (Acta, Aiôn, Kaléido, Silva, Thauma…).
 Le modifier ici, puis le recopier tel quel dans les autres dépôts.
 
 Principe
@@ -28,6 +28,7 @@ SITES = {
     "aion": ("Aiôn", "https://aion.nicolaguel.fr"),
     "kaleido": ("Kaléido", "https://kaleido.nicolaguel.fr"),
     "silva": ("Silva", "https://silva.nicolaguel.fr"),
+    "thauma": ("Thauma", "https://thauma.nicolaguel.fr"),
 }
 
 TITRE_BLOC = "Ailleurs sur nicolaguel.fr"
