@@ -232,14 +232,14 @@ def entete(courant: str = "") -> str:
     for url, libelle in ((f"/{PREFIXE}/", "Fiches"), ("/themes/", "Thèmes")):
         actif = ' aria-current="page"' if courant == url else ""
         liens.append(f'<a href="{url}"{actif}>{libelle}</a>')
-    return f"""<a class="lien-evitement" href="#contenu">Aller au contenu</a>
-<header class="site-entete">
+    return f"""<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
     <a class="marque" href="/">{LOGO}{NOM_SITE}</a>
     <nav aria-label="Navigation principale">{"".join(liens)}</nav>
 </header>"""
 
 
-PIED = f"""<footer class="site-pied">
+PIED = f"""<footer class="pied">
     <p class="pied-ligne"><a class="pied-site" href="/">{NOM_SITE}</a><span class="pied-sep" aria-hidden="true">/</span><a class="pied-hub" href="https://nicolaguel.fr/">nicolaguel.fr</a></p>
     <p class="pied-mention">Textes écrits avec l’aide d’une intelligence artificielle, relus et vérifiés par l’auteur. · <a href="/mentions-legales/">Mentions légales</a></p>
 </footer>"""
@@ -260,12 +260,12 @@ def gabarit(titre: str, description: str, contenu: str, courant: str = "",
                   + '</script>\n')
     js = '<script src="/kaleido.js" defer></script>\n' if script else ""
     return f"""<!doctype html>
-<html lang="fr">
+<html lang="fr" data-fond="ivoire">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f4efe6">
+<meta name="theme-color" content="#f6f2e9">
 <title>{html.escape(titre)}</title>
 <meta name="description" content="{html.escape(description)}">
 <link rel="canonical" href="{canonique}">
@@ -279,6 +279,7 @@ def gabarit(titre: str, description: str, contenu: str, courant: str = "",
 {robots}{jsonld}<link rel="preload" href="/polices/literata-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/polices/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/socle.css">
 <link rel="stylesheet" href="/style.css">
 {js}</head>
 <body>
@@ -338,15 +339,8 @@ AUTRES_SITES: list = []  # pages des autres sites du réseau, chargées par main
 
 
 def bloc_ailleurs(page: dict) -> str:
-    """« Ailleurs sur nicolaguel.fr » : les pages des sites frères qui partagent un sujet."""
-    liees = reseau.ailleurs(page["sujets"], AUTRES_SITES)
-    if not liees:
-        return ""
-    items = "".join(f'<li><a href="{p["url"]}">{html.escape(p["titre"])}</a>'
-                    f' <span class="type-lien">{html.escape(p["type"].lower())}, {p["nom_site"]}</span></li>'
-                    for p in liees)
-    return (f'<aside class="dans-le-cahier ailleurs" aria-labelledby="ailleurs">'
-            f'<h2 id="ailleurs">{reseau.TITRE_BLOC}</h2><ul class="cites">{items}</ul></aside>')
+    """« Ailleurs sur nicolaguel.fr » : balisage commun du socle (reseau.bloc_html)."""
+    return reseau.bloc_html(reseau.ailleurs(page["sujets"], AUTRES_SITES))
 
 
 def page_fiche(page: dict, index: dict, pages: list, manifeste: dict) -> str:
@@ -588,12 +582,21 @@ def mosaique(pages: list, manifeste: dict, outils: bool = True) -> str:
 
 
 def page_accueil(pages: list, manifeste: dict) -> str:
+    portes = "".join(f'<li><a href="{url_theme(t)}">{html.escape(t)} <span class="compte">{len(ps)}</span></a></li>'
+                     for t, ps in sorted(tous_les_themes(pages).items(), key=lambda c: (-len(c[1]), c[0])))
     contenu = f"""<div class="cadre">
 <section class="ouverture">
     <h1 class="ouverture-titre">{NOM_SITE}</h1>
     <p class="ouverture-accroche">{DEVISE}</p>
 </section>
+<section class="portes" aria-labelledby="portes">
+    <h2 id="portes">Entrer par un thème</h2>
+    <ul class="liste-themes">{portes}</ul>
+</section>
+<section class="sommaire-accueil" aria-labelledby="toutes">
+    <h2 id="toutes">Toutes les fiches</h2>
 {mosaique(pages, manifeste)}
+</section>
 </div>"""
     donnees = {"@context": "https://schema.org", "@type": "WebSite", "name": NOM_SITE,
                "url": URL_SITE + "/", "inLanguage": "fr", "description": DEVISE,

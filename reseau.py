@@ -17,6 +17,7 @@ Aperçu local sans réseau : RESEAU_LOCAL=/dossier/des/depots python3 build.py
 (lit <dossier>/<site>/public/reseau.json au lieu de l'adresse en ligne).
 """
 
+import html
 import json
 import os
 import re
@@ -97,3 +98,17 @@ def ailleurs(sujets: list, autres: list) -> list:
     communs = [p for p in autres if set(p["sujets"]) & set(sujets)]
     ordre = list(SITES)
     return sorted(communs, key=lambda p: (ordre.index(p["site"]), p["titre"]))
+
+
+def bloc_html(liees: list) -> str:
+    """Le bloc « Ailleurs sur nicolaguel.fr » dans le balisage du socle commun (socle.css) :
+    une section à placer dans <div class="autour">, après le contenu. Vide s'il n'y a rien."""
+    if not liees:
+        return ""
+    e = html.escape
+    items = "".join(
+        f'<li><a href="{e(x["url"])}"><span class="t">{e(x["titre"])}</span>'
+        f'<span class="m">{e(x["nom_site"])} · {e(x["type"].lower())}</span></a></li>'
+        for x in liees)
+    return (f'<section class="ailleurs" aria-labelledby="ailleurs"><h2 id="ailleurs">{TITRE_BLOC}</h2>'
+            f'<ul class="liens">{items}</ul></section>')

@@ -1,0 +1,200 @@
+/* ==========================================================================
+   socle.css — le design commun des sites nicolaguel.fr
+   Identique dans tous les dépôts : le modifier dans un dépôt, puis le recopier
+   tel quel dans les autres (comme reseau.py).
+
+   Trois niveaux :
+   1. le socle (ce fichier) : confort de lecture, navigation, notes, réseau, accessibilité ;
+   2. le thème du site (style.css) : fond, couleur, police des titres, par variables ;
+   3. la pièce signature du site (style.css) : frise, citation, registre, fiche, recette…
+
+   Tout le socle vit dans la couche « socle » : n'importe quelle règle de style.css,
+   écrite hors couche, l'emporte sans avoir à forcer la spécificité.
+
+   Décisions (20 décembre 2026) : Literata pour lire, sur tous les sites ; deux fonds
+   seulement, ivoire chaud ou blanc lumineux (<html data-fond="ivoire|blanc">) ;
+   thème clair seulement ; colonne de 44 rem ; notes en marge sur grand écran.
+   ========================================================================== */
+
+@font-face { font-family: "Literata"; src: url(/polices/literata-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Literata"; src: url(/polices/literata-latin-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Literata"; src: url(/polices/literata-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Literata"; src: url(/polices/literata-latin-600-italic.woff2) format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url(/polices/instrument-sans-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url(/polices/instrument-sans-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url(/polices/instrument-sans-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+
+@layer socle {
+
+/* ---------------------------------------------------------------- jetons */
+
+:root {
+  color-scheme: light;
+  /* Le thème du site règle ces quatre variables, et rien d'autre n'est obligatoire. */
+  --accent: #2f5f52;          /* liens, focus, repères */
+  --accent-pale: #e6eee9;     /* sélection, surlignage */
+  --titre: "Literata", Georgia, serif;
+  --titre-graisse: 600;
+
+  --texte: "Literata", Georgia, serif;
+  --ui: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --mesure: 44rem;            /* environ 75 signes par ligne */
+  --marge: 14rem;             /* colonne des notes, sur grand écran */
+  --gouttiere: 1.25rem;
+}
+
+/* Les deux fonds de la famille. Pas d'autre blanc, pas d'autre ivoire. */
+:root, [data-fond="blanc"] {
+  --fond: #f8f9f6;
+  --surface: #eef1ec;
+  --encre: #232a27;
+  --encre-douce: #59635e;
+  --filet: #dde2db;
+}
+[data-fond="ivoire"] {
+  --fond: #f6f2e9;
+  --surface: #ece5d5;
+  --encre: #22201b;
+  --encre-douce: #5f594e;
+  --filet: #ddd4c1;
+}
+
+/* ---------------------------------------------------------------- base */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+  font: 400 1.125rem/1.7 var(--texte);
+  font-kerning: normal;
+  hanging-punctuation: first;
+  caret-color: var(--accent);
+  accent-color: var(--accent);
+}
+@media (min-width: 48rem) { body { font-size: 1.1875rem; } }
+
+img, svg, video { max-width: 100%; height: auto; }
+p, li, dd, figcaption { text-wrap: pretty; }
+h1, h2, h3, h4 { text-wrap: balance; }
+strong, b { font-weight: 600; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .2em;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+::selection { background: var(--accent-pale); color: var(--encre); }
+
+.evitement { position: absolute; left: -999rem; top: .75rem; z-index: 10; padding: .55rem .9rem;
+  background: var(--encre); color: var(--fond); font: 500 .9375rem/1.2 var(--ui); text-decoration: none; }
+.evitement:focus { left: .75rem; }
+
+/* ---------------------------------------------------------------- page */
+
+.page { max-width: calc(var(--mesure) + 2 * var(--gouttiere)); margin: 0 auto; padding: 0 var(--gouttiere);
+  min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+main { flex: 1; padding-bottom: 1rem; }
+
+/* En-tête : le nom du site à gauche, les rubriques à droite, sans filet. */
+.entete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: .9rem 1.5rem; padding: 1.5rem 0 0; }
+.marque { font-family: var(--titre); font-size: 1.375rem; line-height: 1; color: var(--encre);
+  text-decoration: none; padding-block: .5rem; margin-block: -.5rem; }
+.entete nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.entete nav a { font: 500 .9375rem/1.2 var(--ui); color: var(--encre-douce); text-decoration: none;
+  padding-block: .7rem; margin-block: -.7rem; }
+.entete nav a:hover { color: var(--encre); }
+.entete nav a[aria-current="page"] { color: var(--encre); text-decoration: underline;
+  text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .45em; }
+
+/* ---------------------------------------------------------------- typographie */
+
+h1 { font: var(--titre-graisse) clamp(2.1rem, 6.5vw, 2.9rem)/1.1 var(--titre); margin: 3.5rem 0 1rem; letter-spacing: -.01em; }
+h2 { font: var(--titre-graisse) 1.5rem/1.25 var(--titre); margin: 3rem 0 .8rem; }
+h3 { font: var(--titre-graisse) 1.1875rem/1.3 var(--titre); margin: 2.2rem 0 .5rem; }
+p { margin: 0 0 1.1rem; }
+ul, ol { padding-left: 1.25rem; }
+li { margin-bottom: .35rem; }
+blockquote { margin: 1.6rem 0; padding: 0 0 0 1.25rem; border-left: 1px solid var(--filet); }
+hr { border: 0; height: 1px; background: var(--filet); margin: 2.5rem 0; }
+figure { margin: 2rem 0; }
+figcaption { margin-top: .55rem; font: 400 .875rem/1.5 var(--ui); color: var(--encre-douce); }
+
+/* Le chapô : une phrase qui dit de quoi il s'agit. */
+.chapo { font-size: 1.25rem; line-height: 1.55; margin: 0 0 2rem; }
+
+/* Les métadonnées et tout ce qui n'est pas le texte : en interface, plus petit, plus doux. */
+.meta { font: 400 .875rem/1.55 var(--ui); color: var(--encre-douce); margin: 0; }
+.meta a { color: inherit; }
+.ariane { font: 400 .875rem/1.5 var(--ui); margin: 2.5rem 0 -2rem; }
+.ariane a { color: var(--encre-douce); display: inline-block; padding-block: .4rem; }
+
+/* Un lien d'action (« Tout l'inventaire → ») */
+.action { font: 500 .9375rem/1.3 var(--ui); color: var(--encre); text-decoration: underline;
+  text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: .3em;
+  display: inline-block; padding-block: .4rem; background: none; border: 0; cursor: pointer; }
+.action:hover { color: var(--accent); }
+
+/* ---------------------------------------------------------------- notes en marge */
+
+/* Une note se place juste après le paragraphe qu'elle commente :
+   <aside class="note-marge"><span class="n">1</span> …</aside>
+   Sur grand écran, elle passe dans la marge de droite, à hauteur du paragraphe ;
+   sur téléphone, elle reste sous le paragraphe, en petit. */
+.note-marge { font: 400 .875rem/1.5 var(--ui); color: var(--encre-douce); margin: -.4rem 0 1.2rem; }
+.note-marge .n, .appel { color: var(--accent); font: 600 .75rem/1 var(--ui); font-variant-numeric: lining-nums; }
+.appel { vertical-align: super; text-decoration: none; margin-left: .05em; }
+@media (min-width: 84rem) {
+  .note-marge { float: right; clear: right; width: var(--marge); margin: .3rem calc(-1 * var(--marge) - 2.5rem) 1rem 0; }
+}
+
+/* ---------------------------------------------------------------- autour du contenu */
+
+/* Ce qui vient après le texte (même tiroir, pistes, réseau, voisins) reste en retrait :
+   le contenu d'abord, la navigation ensuite. */
+.autour { margin-top: 4.5rem; padding-top: 1.5rem; border-top: 1px solid var(--filet); }
+.autour > section + section { margin-top: 2.5rem; }
+.autour h2 { font: 500 .9375rem/1.3 var(--ui); color: var(--encre-douce); margin: 0 0 .5rem; letter-spacing: 0; }
+
+/* Une liste de liens sobre : titre en texte, précision en interface. */
+.liens { list-style: none; margin: 0; padding: 0; }
+.liens li { margin: 0; }
+.liens a { display: block; padding: .6rem 0; text-decoration: none; color: var(--encre); }
+.liens li + li a { border-top: 1px solid var(--filet); }
+.liens .t { display: block; font-size: 1.0625rem; line-height: 1.4; }
+.liens a:hover .t { color: var(--accent); }
+.liens .m { display: block; font: 400 .8125rem/1.45 var(--ui); color: var(--encre-douce); margin-top: .1rem; }
+
+/* Voisins : précédent et suivant. */
+.voisins { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+.voisins a { text-decoration: none; color: var(--encre); padding-block: .4rem; }
+.voisins a:hover .t { color: var(--accent); }
+.voisins .m { display: block; font: 500 .8125rem/1.4 var(--ui); color: var(--encre-douce); }
+.voisins .t { display: block; font-size: 1rem; line-height: 1.35; }
+.voisins .suiv { text-align: right; grid-column: 2; }
+
+/* ---------------------------------------------------------------- pied */
+
+.pied { margin-top: 5rem; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--filet);
+  font: 400 .875rem/1.5 var(--ui); color: var(--encre-douce); }
+.pied p { margin: 0; }
+.pied-ligne { display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; }
+.pied a { color: inherit; text-decoration: none; display: inline-block; padding-block: .45rem; }
+.pied a:hover { color: var(--encre); text-decoration: underline; }
+.pied-ligne a:first-child { font-family: var(--titre); font-size: 1rem; color: var(--encre); }
+
+/* ---------------------------------------------------------------- utilitaires */
+
+.visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  .entete nav, .autour, .pied, .evitement { display: none; }
+  body { background: #fff; }
+}
+
+}
