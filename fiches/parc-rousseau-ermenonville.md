@@ -20,6 +20,7 @@ image:
   alt: "Un lac calme reflète une rangée de grands peupliers ; sur l'île, à droite, un monument de pierre blanche ; au loin, une demeure claire parmi les arbres."
 publie: oui
 mise_a_jour: 2026-10-31
+sujets: ["Parc Jean-Jacques-Rousseau (Q2052611)", "Jean-Jacques Rousseau (Q6527)"]
 ---
 
 ## En bref

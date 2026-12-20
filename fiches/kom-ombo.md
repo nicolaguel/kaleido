@@ -17,6 +17,7 @@ image:
   alt: "Temple de pierre dorée par la lumière du soir, aux colonnes à chapiteaux végétaux, derrière un mur d'enceinte, sous un ciel clair."
 publie: oui
 mise_a_jour: 2026-11-01
+sujets: ["Temple de Kom Ombo (Q1243401)"]
 ---
 
 ## En bref

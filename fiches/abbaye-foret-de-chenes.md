@@ -14,6 +14,7 @@ image:
   alt: "Des chênes sans feuilles entourent un pan d'église gothique ; de petites silhouettes accompagnent un cercueil au milieu de tombes sombres."
 publie: oui
 mise_a_jour: 2026-10-31
+sujets: ["L'Abbaye dans une forêt de chênes (Q334360)", "Caspar David Friedrich (Q104884)"]
 ---
 
 ## En bref

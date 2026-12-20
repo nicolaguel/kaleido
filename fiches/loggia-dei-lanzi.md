@@ -14,6 +14,7 @@ image:
   alt: "Statue de bronze d'un jeune homme nu au casque ailé, une épée dans une main et une tête coupée dans l'autre, debout sur un corps, au sommet d'un haut piédestal de marbre sculpté, sous des arcs gothiques."
 publie: oui
 mise_a_jour: 2026-10-31
+sujets: ["Loggia dei Lanzi (Q839746)"]
 ---
 
 ## En bref

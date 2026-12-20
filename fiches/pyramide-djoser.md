@@ -18,6 +18,7 @@ image:
   alt: "Pyramide à degrés de pierre claire se dressant sur un désert plat, sous un ciel bleu parsemé de nuages."
 publie: oui
 mise_a_jour: 2026-11-01
+sujets: ["Djéser (Q174367)"]
 ---
 
 ## En bref

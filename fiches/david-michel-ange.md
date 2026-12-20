@@ -13,6 +13,7 @@ image:
   alt: "Statue de marbre d'un jeune homme nu, debout, une fronde posée sur l'épaule, le regard tourné sur le côté, devant une coupole claire."
 publie: oui
 mise_a_jour: 2026-10-31
+sujets: ["David de Michel-Ange (Q179900)", "Michel-Ange (Q5592)"]
 ---
 
 ## En bref

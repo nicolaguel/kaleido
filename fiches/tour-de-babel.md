@@ -22,6 +22,7 @@ image:
  alt: "Une tour circulaire inachevée aux multiples arcades domine une ville et un port ; au premier plan à gauche, un souverain et sa suite font face à des tailleurs de pierre."
 publie: oui
 mise_a_jour: 2026-10-31
+sujets: ["La Tour de Babel (Brueghel) (Q699091)", "Pieter Brueghel l'Ancien (Q43270)", "Tour de Babel (Q41213)"]
 ---
 
 ## En bref

@@ -14,6 +14,7 @@ image:
   alt: "Un homme en manteau vert, appuyé sur une canne, se tient sur un rocher devant des reliefs émergeant du brouillard."
 publie: oui
 mise_a_jour: 2026-10-31
+sujets: ["Le Voyageur contemplant une mer de nuages (Q311243)", "Caspar David Friedrich (Q104884)"]
 ---
 
 ## En bref
