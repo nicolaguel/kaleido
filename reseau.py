@@ -6,8 +6,8 @@ Le modifier ici, puis le recopier tel quel dans les autres dépôts.
 Principe
 - Un contenu déclare ses sujets dans son en-tête, avec l'identifiant Wikidata
   entre parenthèses :  sujets: ["Plutarque (Q41523)", "Isis (Q…)"]
-  Le nom est là pour le lecteur du fichier ; seul l'identifiant compte.
-- Chaque build publie /reseau.json : ses pages et leurs sujets.
+  L'identifiant fait le lien ; le nom sert de libellé à la page « Sujets » du hub.
+- Chaque build publie /reseau.json : ses pages, leurs sujets et le nom de ces sujets.
 - Chaque build lit le reseau.json des autres sites et ajoute, en bas des pages
   qui partagent un sujet, un bloc « Ailleurs sur nicolaguel.fr ».
 - Si un site ne répond pas, le build continue sans ses liens : le réseau
@@ -38,6 +38,7 @@ SITES = {
 
 TITRE_BLOC = "Ailleurs sur nicolaguel.fr"
 ID_WIKIDATA = re.compile(r"\((Q\d+)\)\s*$")
+NOMS = {}  # identifiant -> nom, rempli par lire_sujets
 AGENT = "nicolaguel-reseau/1.0 (https://nicolaguel.fr)"
 
 
@@ -50,6 +51,7 @@ def lire_sujets(meta: dict, fichier: str = "") -> list:
             raise SystemExit(f"Sujet sans identifiant Wikidata ({fichier}) : « {entree} ». "
                              f"Écrire par exemple « Plutarque (Q41523) ».")
         sujets.append(m.group(1))
+        NOMS.setdefault(m.group(1), str(entree)[:m.start()].strip())
     return sujets
 
 
@@ -61,6 +63,7 @@ def exporter(site: str, pages: list, sortie: Path) -> None:
         "pages": [{"url": p["url"], "titre": p["titre"], "type": p["type"], "sujets": p["sujets"]}
                   for p in pages if p["sujets"]],
     }
+    donnees["noms"] = {q: NOMS[q] for p in donnees["pages"] for q in p["sujets"] if q in NOMS}
     (sortie / "reseau.json").write_text(json.dumps(donnees, ensure_ascii=False, indent=1),
                                         encoding="utf-8")
 
@@ -89,6 +92,8 @@ def charger_autres(site: str) -> list:
         if not donnees:
             print(f"  réseau : pas de reseau.json pour {SITES[cle][0]}, liens ignorés")
             continue
+        for q, nom_sujet in donnees.get("noms", {}).items():
+            NOMS.setdefault(q, nom_sujet)
         for p in donnees.get("pages", []):
             autres.append({**p, "site": cle, "nom_site": SITES[cle][0],
                            "url": SITES[cle][1] + p["url"]})
