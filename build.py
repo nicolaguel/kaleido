@@ -344,6 +344,12 @@ def bloc_ailleurs(page: dict) -> str:
     return reseau.bloc_html(reseau.ailleurs(page["sujets"], AUTRES_SITES))
 
 
+# Pages longues (celles qui affichent un temps de lecture) : pourcentage du texte parcouru.
+# Fichiers communs aux sites, dans static/ ; le texte mesuré porte data-progression.
+PROGRESSION = ('<link rel="stylesheet" href="/progression.css">'
+               '<script src="/progression.js" defer></script>')
+
+
 def page_fiche(page: dict, index: dict, pages: list, manifeste: dict) -> str:
     corps_html = rendre_markdown(images_dans_le_texte(liens_wiki(page["corps"], index), manifeste))
     sections = decouper_sections(corps_html)
@@ -401,13 +407,13 @@ def page_fiche(page: dict, index: dict, pages: list, manifeste: dict) -> str:
 {illustration(page, manifeste)}
 <div class="fiche-corps">
 {nav_sommaire}
-<div class="texte">
+<div class="texte" data-progression>
 {"".join(blocs)}
 </div>
 </div>
 {cahier_html}
 {bloc_ailleurs(page)}
-</article>"""
+</article>{PROGRESSION if page["lecture"] else ""}"""
     bloc = page.get("image") or {}
     nom_image = bloc.get("fichier")
     image = f"/images/{nom_image}-1400.webp" if nom_image in manifeste else ""

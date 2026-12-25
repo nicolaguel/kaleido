@@ -1,0 +1,13 @@
+/* progression.css — où en est-on dans le texte ? Un filet en haut, le pourcentage en bas.
+   Commun à Acta, Aiôn, Kaléido et Thauma : le modifier dans un dépôt, puis le recopier
+   tel quel dans les autres (comme socle.css), avec progression.js. */
+
+.progression { transition: opacity .25s ease; }
+.progression:not(.visible) { opacity: 0; }
+.progression-filet { position: fixed; z-index: 5; inset: 0 0 auto; height: 3px; background: var(--accent);
+  transform: scaleX(0); transform-origin: left; pointer-events: none; }
+.progression-chiffre { position: fixed; z-index: 5; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom));
+  min-width: 3.6rem; padding: .4rem .6rem; border-radius: 3px; text-align: center; pointer-events: none;
+  background: var(--fond); box-shadow: 0 0 0 1px var(--filet);
+  font: 500 .875rem/1.2 var(--ui); font-variant-numeric: tabular-nums lining-nums; color: var(--encre-douce); }
+@media print { .progression { display: none; } }
